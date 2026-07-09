@@ -3,7 +3,7 @@
 [x] Generate application key yang kuat menggunakan perintah `php artisan key:generate`. ✅ Sudah ada
 [x] Setel konfigurasi SESSION_SECURE_COOKIE=true pada file .env jika aplikasi menggunakan HTTPS. ✅ Sprint 2
 [x] Gunakan enkripsi cookie bawaan Laravel dengan memastikan penanganan session berjalan dengan aman di database. ✅ Sprint 1 (SESSION_ENCRYPT=true)
-[ ] Batasi hak akses (privileges) user database MySQL agar tidak menggunakan user 'root' untuk koneksi aplikasi.
+[x] Batasi hak akses (privileges) user database MySQL agar tidak menggunakan user 'root' untuk koneksi aplikasi. ✅ Manual (quizify_app)
 [ ] Ubah prefix tabel database default jika diperlukan untuk mempersulit SQL injection terarah.
 [x] Konfigurasikan SQL Strict Mode tetap aktif di config/database.php untuk mencegah anomali data. ✅ Sudah aktif (default)
 [x] Implementasikan Rate Limiting (Throttle Middleware) pada semua route API dan route otentikasi (Login/Register). ✅ Sprint 1 (throttle:generate, 10/menit)
