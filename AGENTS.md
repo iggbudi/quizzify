@@ -1,6 +1,6 @@
 #Peraturan Keamanan Aplikasi
 [x] Pastikan file .env memiliki APP_ENV=production dan APP_DEBUG=false di lingkungan production. ✅ Sprint 1
-[ ] Generate application key yang kuat menggunakan perintah `php artisan key:generate`.
+[x] Generate application key yang kuat menggunakan perintah `php artisan key:generate`. ✅ Sudah ada
 [x] Setel konfigurasi SESSION_SECURE_COOKIE=true pada file .env jika aplikasi menggunakan HTTPS. ✅ Sprint 2
 [x] Gunakan enkripsi cookie bawaan Laravel dengan memastikan penanganan session berjalan dengan aman di database. ✅ Sprint 1 (SESSION_ENCRYPT=true)
 [ ] Batasi hak akses (privileges) user database MySQL agar tidak menggunakan user 'root' untuk koneksi aplikasi.
@@ -8,16 +8,16 @@
 [x] Konfigurasikan SQL Strict Mode tetap aktif di config/database.php untuk mencegah anomali data. ✅ Sudah aktif (default)
 [x] Implementasikan Rate Limiting (Throttle Middleware) pada semua route API dan route otentikasi (Login/Register). ✅ Sprint 1 (throttle:generate, 10/menit)
 [x] Pastikan middleware 'ValidateCsrfToken' aktif secara global untuk semua request POST, PUT, PATCH, dan DELETE. ✅ Sudah aktif (default Laravel)
-[ ] Jalankan perintah `composer audit` secara berkala dalam pipeline CI/CD untuk mendeteksi kerentanan pada package PHP.
-[ ] Jalankan perintah `npm audit` atau `bun audit` secara berkala untuk mendeteksi kerentanan pada package frontend (Vite, Axios, Tailwind).
+[x] Jalankan perintah `composer audit` secara berkala dalam pipeline CI/CD untuk mendeteksi kerentanan pada package PHP. ✅ Sprint 3 (CI/CD)
+[x] Jalankan perintah `npm audit` atau `bun audit` secara berkala untuk mendeteksi kerentanan pada package frontend (Vite, Axios, Tailwind). ✅ Sprint 3 (CI/CD)
 [x] Pastikan package development seperti Laravel Sail, PHPUnit, Mockery, FakerPHP, dan Collision hanya terinstall di 'require-dev' (bukan 'require' utama). ✅ Sudah benar
-[ ] Pastikan file laravel.log atau plugin Laravel Pail tidak dapat diakses secara publik melalui web server.
+[x] Pastikan file laravel.log atau plugin Laravel Pail tidak dapat diakses secara publik melalui web server. ✅ Sprint 3 (.htaccess)
 [x] Terapkan Content Security Policy (CSP) melalui header HTTP atau meta tag untuk mencegah Cross-Site Scripting (XSS). ✅ Sprint 1 (CSP middleware)
 [x] Pastikan Axios dikonfigurasikan untuk mengirimkan header X-XSRF-TOKEN secara otomatis (fitur bawaan Laravel-Axios). ✅ Sudah dikonfigurasi
 [x] Validasi semua input pengguna menggunakan Laravel Request Validation dengan aturan yang ketat (strict validation rules). ✅ Sudah ada (required|string|min:50)
 [x] Gunakan Eloquent ORM atau Query Builder secara benar dan hindari penggunaan query mentah (DB::raw) tanpa binding parameter. ✅ Tidak ada DB::raw
 [x] Lakukan hashing password pengguna menggunakan driver bawaan yang aman seperti Argon2id atau Bcrypt. ✅ Sudah benar (hashed cast)
-[ ] Batasi ukuran maksimal file upload di php.ini dan validasi MIME type serta ekstensi file secara ketat di Laravel.
+[n/a] Batasi ukuran maksimal file upload di php.ini dan validasi MIME type serta ekstensi file secara ketat di Laravel. (Tidak ada fitur upload)
 [ ] Bersihkan komponen cache dan queue secara berkala, serta pastikan payload queue yang tersimpan di database terenkripsi jika mengandung data sensitif.
 
 ---
