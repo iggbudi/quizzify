@@ -109,56 +109,76 @@
             const rangkumanList = document.getElementById('rangkumanList');
             const kuisList = document.getElementById('kuisList');
             
-            rangkumanList.innerHTML = '';
-            kuisList.innerHTML = '';
+            rangkumanList.replaceChildren();
+            kuisList.replaceChildren();
 
-            // Render Rangkuman
+            // Render Rangkuman (safe DOM manipulation)
             data.rangkuman.forEach(poin => {
                 const li = document.createElement('li');
-                li.innerText = poin;
+                li.textContent = poin;
                 rangkumanList.appendChild(li);
             });
 
-            // Render Kuis
+            // Render Kuis (safe DOM manipulation - no innerHTML)
             data.kuis.forEach((item, index) => {
-                let opsiHTML = '';
+                const quizDiv = document.createElement('div');
+                quizDiv.className = 'bg-gray-50 p-4 rounded-lg border';
+
+                const soalP = document.createElement('p');
+                soalP.className = 'font-semibold text-sm mb-3';
+                soalP.textContent = (index + 1) + '. ' + item.soal;
+                quizDiv.appendChild(soalP);
+
+                const opsiDiv = document.createElement('div');
+                opsiDiv.className = 'space-y-2';
+
                 for (const [key, value] of Object.entries(item.opsi)) {
-                    opsiHTML += `
-                        <button onclick="cekJawaban(this, '${key}', '${item.jawaban_benar}', '${item.penjelasan}')" 
-                                class="w-full text-left p-2 text-sm border rounded hover:bg-gray-50 transition">
-                            <span class="font-bold mr-2">${key}.</span> ${value}
-                        </button>
-                    `;
+                    const btn = document.createElement('button');
+                    btn.className = 'w-full text-left p-2 text-sm border rounded hover:bg-gray-50 transition';
+                    btn.dataset.jawaban = key;
+                    btn.dataset.benar = item.jawaban_benar;
+                    btn.dataset.penjelasan = item.penjelasan;
+                    btn.addEventListener('click', function() { cekJawaban(this); });
+
+                    const span = document.createElement('span');
+                    span.className = 'font-bold mr-2';
+                    span.textContent = key + '.';
+                    btn.appendChild(span);
+                    btn.appendChild(document.createTextNode(' ' + value));
+                    opsiDiv.appendChild(btn);
                 }
 
-                const kuisHTML = `
-                    <div class="bg-gray-50 p-4 rounded-lg border">
-                        <p class="font-semibold text-sm mb-3">${index + 1}. ${item.soal}</p>
-                        <div class="space-y-2">${opsiHTML}</div>
-                        <div class="mt-3 text-sm p-3 rounded hidden response-box"></div>
-                    </div>
-                `;
-                kuisList.innerHTML += kuisHTML;
+                quizDiv.appendChild(opsiDiv);
+
+                const responseDiv = document.createElement('div');
+                responseDiv.className = 'mt-3 text-sm p-3 rounded hidden response-box';
+                quizDiv.appendChild(responseDiv);
+
+                kuisList.appendChild(quizDiv);
             });
 
             document.getElementById('resultContainer').classList.remove('hidden');
         }
 
-        function cekJawaban(btn, jawabanUser, jawabanBenar, penjelasan) {
+        function cekJawaban(btn) {
             const container = btn.parentElement.parentElement;
             const responseBox = container.querySelector('.response-box');
             
             const buttons = container.querySelectorAll('button');
             buttons.forEach(b => b.disabled = true);
 
+            const jawabanUser = btn.dataset.jawaban;
+            const jawabanBenar = btn.dataset.benar;
+            const penjelasan = btn.dataset.penjelasan;
+
             if (jawabanUser === jawabanBenar) {
                 btn.classList.add('bg-green-100', 'border-green-500');
                 responseBox.classList.add('bg-green-100', 'text-green-800', 'border', 'border-green-300');
-                responseBox.innerHTML = `<strong>Benar! 🎉</strong> ${penjelasan}`;
+                responseBox.textContent = 'Benar! ' + penjelasan;
             } else {
                 btn.classList.add('bg-red-100', 'border-red-500');
                 responseBox.classList.add('bg-red-100', 'text-red-800', 'border', 'border-red-300');
-                responseBox.innerHTML = `<strong>Kurang Tepat.</strong> Jawaban yang benar adalah ${jawabanBenar}. ${penjelasan}`;
+                responseBox.textContent = 'Kurang Tepat. Jawaban yang benar adalah ' + jawabanBenar + '. ' + penjelasan;
             }
             
             responseBox.classList.remove('hidden');
