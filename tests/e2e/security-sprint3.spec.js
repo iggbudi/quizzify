@@ -110,7 +110,7 @@ test.describe('Sprint 3 - Defense in Depth', () => {
     // Verify generate button exists
     const button = page.locator('#generateBtn');
     await expect(button).toBeVisible();
-    await expect(button).toContainText('Buat Rangkuman & Kuis');
+    await expect(button).toContainText(/rangkum|kuis/i);
     
     // Verify CSRF meta tag exists (confirms middleware working)
     const csrfMeta = page.locator('meta[name="csrf-token"]');

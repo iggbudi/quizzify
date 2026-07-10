@@ -13,6 +13,7 @@
 [x] Pastikan package development seperti Laravel Sail, PHPUnit, Mockery, FakerPHP, dan Collision hanya terinstall di 'require-dev' (bukan 'require' utama). ✅ Sudah benar
 [x] Pastikan file laravel.log atau plugin Laravel Pail tidak dapat diakses secara publik melalui web server. ✅ Sprint 3 (.htaccess)
 [x] Terapkan Content Security Policy (CSP) melalui header HTTP atau meta tag untuk mencegah Cross-Site Scripting (XSS). ✅ Sprint 1 (CSP middleware)
+[x] Frontend script hanya dari bundle Vite (`resources/js/quizify.js`), tanpa inline script di Blade; PDF via dynamic import `html2pdf.js` (bukan CDN). ✅ Sprint 7
 [x] Pastikan Axios dikonfigurasikan untuk mengirimkan header X-XSRF-TOKEN secara otomatis (fitur bawaan Laravel-Axios). ✅ Sudah dikonfigurasi
 [x] Validasi semua input pengguna menggunakan Laravel Request Validation dengan aturan yang ketat (strict validation rules). ✅ Sudah ada (required|string|min:50)
 [x] Gunakan Eloquent ORM atau Query Builder secara benar dan hindari penggunaan query mentah (DB::raw) tanpa binding parameter. ✅ Tidak ada DB::raw

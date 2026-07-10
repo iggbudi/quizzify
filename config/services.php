@@ -35,9 +35,23 @@ return [
         ],
     ],
 
-    'groq' => [
-        'api_key' => env('GROQ_API_KEY'),
-        'model' => env('GROQ_MODEL', 'llama-3.1-8b-instant'),
+    'ai' => [
+        'provider' => env('AI_PROVIDER', 'openrouter'),
+        'google' => [
+            'api_key' => env('GOOGLE_API_KEY'),
+            'base_url' => env('GOOGLE_BASE_URL', 'https://generativelanguage.googleapis.com/v1beta'),
+            'model' => env('GOOGLE_MODEL', 'gemini-2.5-flash'),
+        ],
+        'openrouter' => [
+            'api_key' => env('OPENROUTER_API_KEY'),
+            'base_url' => env('OPENROUTER_BASE_URL', 'https://openrouter.ai/api/v1'),
+            'model' => env('OPENROUTER_MODEL', 'meta-llama/llama-3.1-8b-instruct:free'),
+        ],
+        'groq' => [
+            'api_key' => env('GROQ_API_KEY'),
+            'base_url' => env('GROQ_BASE_URL', 'https://api.groq.com/openai/v1'),
+            'model' => env('GROQ_MODEL', 'llama-3.1-8b-instant'),
+        ],
     ],
 
 ];

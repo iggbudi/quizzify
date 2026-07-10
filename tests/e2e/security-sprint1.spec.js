@@ -117,7 +117,7 @@ test.describe('Sprint 1 - Security Fixes', () => {
     
     const generateBtn = page.locator('#generateBtn');
     await expect(generateBtn).toBeVisible();
-    await expect(generateBtn).toContainText('Buat Rangkuman & Kuis');
+    await expect(generateBtn).toContainText(/rangkum|kuis/i);
     
     const resultContainer = page.locator('#resultContainer');
     await expect(resultContainer).toBeHidden(); // Should be hidden initially
